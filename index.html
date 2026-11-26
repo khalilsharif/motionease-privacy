@@ -6,96 +6,130 @@
   <title>MotionEase – Privacy Policy</title>
   <meta name="description" content="Privacy Policy for the MotionEase app. MotionEase does not collect, store or share personal data.">
   <meta name="robots" content="index, follow">
-  <meta name="theme-color" content="#040717">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#0b1233">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='22' fill='%230b1233'/%3E%3Cpath d='M14 72C22 72 28 28 36 28C44 28 44 56 50 56C56 56 56 28 64 28C72 28 78 72 86 72' fill='none' stroke='%233b9bff' stroke-width='11' stroke-linecap='round'/%3E%3C/svg%3E">
   <style>
-    /* Self-contained on purpose: no external fonts, scripts, images or
-       analytics, so opening this page shares nothing with third parties. */
+    /*
+      This page mirrors the Privacy Policy screen inside the MotionEase app:
+      the same colours, cards, numbered badges and spacing, in the app's
+      signature dark theme (the app's default).
+
+      Self-contained on purpose: no external fonts, scripts, images or
+      analytics, so opening this page shares nothing with third parties.
+
+      The text is the same, section for section, as in the app
+      (lib/features/privacy/privacy_policy_content.dart). Change both together.
+    */
     :root {
+      /* MotionEase dark palette (AppPalette.dark). */
       --bg-top: #0b1233;
       --bg-bottom: #040717;
-      --surface: #0e1635;
+      --glow: rgba(47, 125, 255, 0.25);
+      --surface: rgba(14, 22, 53, 0.92);
       --outline: rgba(255, 255, 255, 0.12);
       --text: #f4f7ff;
-      --text-soft: #b6c1e3;
-      --text-muted: #8591b8;
-      --accent: #5ccbff;
-      --accent-strong: #4c9bff;
-      --ok: #2dd4a0;
+      --text-soft: #aeb9db;
+      --text-muted: #7682ab;
+      --accent: #4c9bff;
+      --shadow: rgba(0, 0, 0, 0.4);
+      --ok: #22c58b;
     }
-    @media (prefers-color-scheme: light) {
-      :root {
-        --bg-top: #f7f9ff;
-        --bg-bottom: #e6ecff;
-        --surface: #ffffff;
-        --outline: rgba(11, 20, 55, 0.12);
-        --text: #0b1437;
-        --text-soft: #3d4973;
-        --text-muted: #6b77a0;
-        --accent: #1b55e0;
-        --accent-strong: #2468f2;
-        --ok: #12956a;
-      }
-    }
+
     * { box-sizing: border-box; }
     html { -webkit-text-size-adjust: 100%; }
     body {
       margin: 0;
       min-height: 100vh;
-      background: linear-gradient(180deg, var(--bg-top), var(--bg-bottom)) fixed;
       color: var(--text);
-      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      font-size: 17px;
-      line-height: 1.65;
+      background:
+        radial-gradient(90% 55% at 50% 0%, var(--glow), transparent 100%),
+        linear-gradient(180deg, var(--bg-top), var(--bg-bottom));
+      background-attachment: fixed;
+      font-family: Roboto, system-ui, -apple-system, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
     }
-    .wrap { max-width: 760px; margin: 0 auto; padding: 40px 22px 72px; }
+    /* Same reading width as the app's screens. */
+    .screen { max-width: 568px; margin: 0 auto; padding: 0 24px 64px; }
 
-    header { display: flex; align-items: center; gap: 14px; margin-bottom: 44px; }
-    header svg { width: 54px; height: auto; flex: none; }
-    .brand { font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
-    .brand span { color: var(--accent-strong); }
+    .appbar { height: 64px; display: flex; align-items: center; justify-content: center; }
+    .appbar h1 { margin: 0; font-size: 20px; font-weight: 600; letter-spacing: -0.1px; }
 
-    h1 { font-size: clamp(32px, 6vw, 44px); line-height: 1.12; letter-spacing: -1px; margin: 0 0 10px; }
-    .dates { color: var(--text-muted); font-size: 15px; margin: 0 0 30px; }
-    h2 { font-size: 22px; line-height: 1.3; letter-spacing: -0.3px; margin: 44px 0 10px; }
-    h3 { font-size: 17px; margin: 24px 0 4px; }
-    p { margin: 0 0 14px; color: var(--text-soft); }
-    ul { margin: 0 0 14px; padding-left: 22px; color: var(--text-soft); }
-    li { margin-bottom: 8px; }
+    .brand { text-align: center; padding-top: 12px; }
+    .brand svg { width: 64px; height: auto; display: block; margin: 0 auto 12px; }
+    .wordmark { font-size: 25px; font-weight: 700; letter-spacing: -0.5px; line-height: 1.1; }
+    .wordmark span { color: var(--accent); }
+    .dates { margin: 16px 0 0; font-size: 13.5px; line-height: 1.45; color: var(--text-muted); }
+
+    p { margin: 12px 0 0; color: var(--text-soft); }
     strong { color: var(--text); font-weight: 600; }
     a { color: var(--accent); text-underline-offset: 3px; }
+    .intro { margin-top: 20px; }
 
-    .summary {
+    .card {
+      margin-top: 20px;
       background: var(--surface);
       border: 1px solid var(--outline);
-      border-radius: 20px;
-      padding: 24px 24px 12px;
+      border-radius: 22px;
+      box-shadow: 0 10px 24px var(--shadow);
     }
-    .summary h2 { margin-top: 0; font-size: 19px; }
-    .summary ul { list-style: none; padding: 0; }
-    .summary li { position: relative; padding-left: 30px; }
-    .summary li::before {
-      content: ""; position: absolute; left: 4px; top: 0.5em;
-      width: 12px; height: 7px; border-left: 2.5px solid var(--ok); border-bottom: 2.5px solid var(--ok);
-      transform: rotate(-45deg);
+    .card.pad { padding: 20px; }
+    .card h2 { margin: 0 0 6px; font-size: 20px; font-weight: 600; letter-spacing: -0.1px; }
+
+    /* "In short": green ticks. */
+    .ticks { list-style: none; margin: 0; padding: 0; }
+    .ticks li { display: flex; gap: 12px; margin-top: 12px; color: var(--text-soft); }
+    .ticks svg { flex: none; width: 20px; height: 20px; margin-top: 2px; }
+
+    /* Numbered section heading: the gradient badge used across the app. */
+    section { margin-top: 32px; }
+    .heading { display: flex; gap: 12px; align-items: flex-start; }
+    .badge {
+      flex: none; width: 30px; height: 30px; border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(90deg, #2468f2, #3b8bff);
+      color: #fff; font-size: 14px; font-weight: 600;
+    }
+    .heading h2 { margin: 2px 0 0; font-size: 20px; font-weight: 600; line-height: 1.3; letter-spacing: -0.1px; }
+    h3 { margin: 20px 0 0; font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+
+    .dots { list-style: none; margin: 4px 0 0; padding: 0; }
+    .dots li { position: relative; margin-top: 8px; padding-left: 20px; color: var(--text-soft); }
+    .dots li::before {
+      content: ""; position: absolute; left: 2px; top: 0.6em;
+      width: 6px; height: 6px; border-radius: 50%; background: var(--accent);
     }
 
-    table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 16px; }
-    th, td { text-align: left; vertical-align: top; padding: 12px 14px; border-bottom: 1px solid var(--outline); }
-    th { color: var(--text); font-weight: 600; width: 36%; }
-    td { color: var(--text-soft); }
-    @media (max-width: 560px) {
-      th, td { display: block; width: 100%; padding: 6px 0; border-bottom: 0; }
-      tr { display: block; padding: 12px 0; border-bottom: 1px solid var(--outline); }
-    }
+    /* Rows inside a card, separated by hairlines. */
+    .rows { padding: 4px 16px; }
+    .row { padding: 12px 0; }
+    .row + .row { border-top: 1px solid var(--outline); }
+    .row .name { font-size: 16.5px; font-weight: 600; line-height: 1.35; }
+    .row .desc { margin: 2px 0 0; }
 
-    footer { margin-top: 56px; padding-top: 22px; border-top: 1px solid var(--outline); color: var(--text-muted); font-size: 14.5px; }
-    footer p { color: inherit; margin: 0 0 6px; }
+    .contact .row { display: flex; align-items: center; gap: 16px; padding: 10px 0; }
+    .icon-badge {
+      flex: none; width: 40px; height: 40px; border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      background: color-mix(in srgb, var(--accent) 14%, transparent);
+      color: var(--accent);
+    }
+    .icon-badge svg { width: 21px; height: 21px; }
+    .contact .label { font-size: 13px; color: var(--text-muted); line-height: 1.4; }
+    .contact .value { font-size: 15px; font-weight: 600; word-break: break-word; }
+    .contact .value a { color: var(--text); text-decoration: none; }
+    .contact .value a:hover { text-decoration: underline; }
+
+    footer { margin-top: 28px; text-align: center; font-size: 13px; color: var(--text-muted); }
+    footer p { margin: 4px 0 0; color: inherit; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <header>
+  <div class="screen">
+    <div class="appbar"><h1>Privacy Policy</h1></div>
+
+    <div class="brand">
       <svg viewBox="0 0 100 64" role="img" aria-label="MotionEase logo">
         <defs>
           <linearGradient id="g" x1="8" y1="32" x2="92" y2="32" gradientUnits="userSpaceOnUse">
@@ -107,100 +141,137 @@
         <path d="M14 54C22 54 28 10 36 10C44 10 44 38 50 38C56 38 56 10 64 10C72 10 78 54 86 54"
               fill="none" stroke="url(#g)" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
-      <div class="brand">Motion<span>Ease</span></div>
-    </header>
+      <div class="wordmark">Motion<span>Ease</span></div>
+      <p class="dates">Effective 26 November 2026<br>Last updated 26 November 2026</p>
+    </div>
 
     <main>
-      <h1>Privacy Policy</h1>
-      <p class="dates">Effective date: 26 November 2026 &nbsp;·&nbsp; Last updated: 26 November 2026</p>
+      <p class="intro">This Privacy Policy explains how the <strong>MotionEase</strong> mobile app (“MotionEase”, “the app”) handles information. In this policy, “we” and “us” mean the <strong>MotionEase</strong> team, the developer of the app.</p>
 
-      <p>This Privacy Policy explains how the <strong>MotionEase</strong> mobile app (“MotionEase”, “the app”) handles information. In this policy, “we” and “us” mean the <strong>MotionEase</strong> team, the developer of the app.</p>
-
-      <section class="summary" aria-labelledby="summary-title">
+      <div class="card pad" role="region" aria-labelledby="summary-title">
         <h2 id="summary-title">In short</h2>
-        <ul>
-          <li><strong>We do not collect any personal data.</strong> Nothing you do in MotionEase is sent to us or to anyone else.</li>
-          <li><strong>The app does not use the internet.</strong> It works completely offline.</li>
-          <li><strong>No account.</strong> There is no sign-up and no sign-in.</li>
-          <li><strong>No tracking.</strong> The app contains no analytics tools and no third-party services that collect data.</li>
-          <li><strong>Motion-sensor readings stay on your device</strong> and are never stored.</li>
+        <ul class="ticks">
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#0b1233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>We do not collect any personal data.</strong> Nothing you do in MotionEase is sent to us or to anyone else.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#0b1233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>The app does not use the internet.</strong> It works completely offline.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#0b1233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No account.</strong> There is no sign-up and no sign-in.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#0b1233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>No tracking.</strong> The app contains no analytics tools and no third-party services that collect data.</span></li>
+          <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="var(--ok)"/><path d="M7.5 12.4l3 3 6-6.4" fill="none" stroke="#0b1233" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Motion-sensor readings stay on your device</strong> and are never stored.</span></li>
+        </ul>
+      </div>
+
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">1</div><h2>Information the app uses</h2></div>
+        <h3>Motion-sensor data</h3>
+        <p>To move the dots on your screen in step with the vehicle, MotionEase reads your device’s motion sensors (accelerometer and gyroscope) while motion cues are running or a live preview is on screen.</p>
+        <ul class="dots">
+          <li>These readings are processed <strong>on your device, in memory only</strong>.</li>
+          <li>They are <strong>not saved</strong>, not recorded and not sent anywhere.</li>
+          <li>They are not used to work out your location, your route, your identity or what you are doing.</li>
+          <li>Sensor use stops when you stop or pause the cues, or leave the screen that shows them.</li>
+        </ul>
+        <h3>Your settings</h3>
+        <p>MotionEase saves your preferences on your device so they are still there next time you open it: dot colour, size, density and opacity, sensitivity, animation and theme choices, the mode you last used, and whether you have seen the introduction. These settings contain no personal information and are not sent to us.</p>
+        <h3>Information we do not collect</h3>
+        <p>MotionEase does not collect, request or have access to your name, email address, phone number, contacts, location, photos, files, camera, microphone, health data, device identifiers or advertising identifiers.</p>
+      </section>
+
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">2</div><h2>Showing dots over other apps (Android)</h2></div>
+        <p>On Android you can choose to keep the dots visible on top of other apps. This is optional and is only active after you turn it on and tap Start.</p>
+        <ul class="dots">
+          <li>In this mode MotionEase <strong>only draws its dots</strong>. It <strong>cannot see, read, capture or record</strong> anything shown by other apps or anything you type.</li>
+          <li>Your touches pass straight through the dots to the app underneath. MotionEase does not receive them.</li>
+          <li>While this mode is on, Android shows an ongoing notification with a Stop button. You can stop it at any time from that notification or from inside MotionEase.</li>
         </ul>
       </section>
 
-      <h2>1. Information the app uses</h2>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">3</div><h2>Permissions</h2></div>
+        <div class="card rows">
+          <div class="row"><div class="name">Display over other apps</div><p class="desc">Optional. Lets MotionEase draw the dots on top of other apps. You grant it yourself in Android settings and can turn it off there at any time.</p></div>
+          <div class="row"><div class="name">Foreground service</div><p class="desc">Lets the dots keep working while another app is on screen. It runs only while “over other apps” mode is active.</p></div>
+          <div class="row"><div class="name">Notifications</div><p class="desc">Optional. Used only for the “Motion cues are active” notification and its Stop button. MotionEase sends no other notifications.</p></div>
+          <div class="row"><div class="name">Motion sensors</div><p class="desc">Android and iOS do not ask for a permission to read the accelerometer and gyroscope at the rate MotionEase uses. See section 1 for how these readings are handled.</p></div>
+        </div>
+        <p>MotionEase does not request internet, location, camera, microphone, contacts, storage, phone or SMS permissions.</p>
+      </section>
 
-      <h3>Motion-sensor data</h3>
-      <p>To move the dots on your screen in step with the vehicle, MotionEase reads your device’s motion sensors (accelerometer and gyroscope) while motion cues are running or a live preview is on screen.</p>
-      <ul>
-        <li>These readings are processed <strong>on your device, in memory only</strong>.</li>
-        <li>They are <strong>not saved</strong>, not recorded and not sent anywhere.</li>
-        <li>They are not used to work out your location, your route, your identity or what you are doing.</li>
-        <li>Sensor use stops when you stop or pause the cues, or leave the screen that shows them.</li>
-      </ul>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">4</div><h2>Sharing and third parties</h2></div>
+        <p>We do not sell, rent, share or transfer any information, because the app does not send any information off your device. MotionEase contains no analytics, crash-reporting or other third-party services that collect data. The open-source software components the app is built with run entirely on your device.</p>
+      </section>
 
-      <h3>Your settings</h3>
-      <p>MotionEase saves your preferences on your device so they are still there next time you open it: dot colour, size, density and opacity, sensitivity, animation and theme choices, the mode you last used, and whether you have seen the introduction. These settings contain no personal information and are not sent to us.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">5</div><h2>Information from the app store</h2></div>
+        <p>When you download or update MotionEase, the app store you use (for example Google Play) collects information under its own privacy policy. The store may show us overall statistics, such as how many times the app was installed, and anonymous crash reports. These figures do not identify you, and we cannot link them to any person or device.</p>
+      </section>
 
-      <h3>Information we do not collect</h3>
-      <p>MotionEase does not collect, request or have access to your name, email address, phone number, contacts, location, photos, files, camera, microphone, health data, device identifiers or advertising identifiers.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">6</div><h2>Device backups</h2></div>
+        <p>If you have backup turned on for your phone (for example Google’s Android backup), your MotionEase settings described in section 1 may be included in your own device backup, in the same way as settings from other apps. That backup is run by your device’s platform provider under their terms and your backup settings. We cannot access it.</p>
+      </section>
 
-      <h2>2. Showing dots over other apps (Android)</h2>
-      <p>On Android you can choose to keep the dots visible on top of other apps. This is optional and is only active after you turn it on and tap Start.</p>
-      <ul>
-        <li>In this mode MotionEase <strong>only draws its dots</strong>. It <strong>cannot see, read, capture or record</strong> anything shown by other apps or anything you type.</li>
-        <li>Your touches pass straight through the dots to the app underneath. MotionEase does not receive them.</li>
-        <li>While this mode is on, Android shows an ongoing notification with a Stop button. You can stop it at any time from that notification or from inside MotionEase.</li>
-      </ul>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">7</div><h2>Keeping and deleting data</h2></div>
+        <p>We hold no data about you, so there is nothing for us to keep or delete. The only data MotionEase stores is your settings, on your own device. To remove them, clear the app’s data in your phone’s settings or uninstall the app.</p>
+      </section>
 
-      <h2>3. Permissions</h2>
-      <table>
-        <tbody>
-          <tr>
-            <th scope="row">Display over other apps</th>
-            <td>Optional. Lets MotionEase draw the dots on top of other apps. You grant it yourself in Android settings and can turn it off there at any time.</td>
-          </tr>
-          <tr>
-            <th scope="row">Foreground service</th>
-            <td>Lets the dots keep working while another app is on screen. It runs only while “over other apps” mode is active.</td>
-          </tr>
-          <tr>
-            <th scope="row">Notifications</th>
-            <td>Optional. Used only for the “Motion cues are active” notification and its Stop button. MotionEase sends no other notifications.</td>
-          </tr>
-          <tr>
-            <th scope="row">Motion sensors</th>
-            <td>Android and iOS do not ask for a permission to read the accelerometer and gyroscope at the rate MotionEase uses. See section 1 for how these readings are handled.</td>
-          </tr>
-        </tbody>
-      </table>
-      <p>MotionEase does not request internet, location, camera, microphone, contacts, storage, phone or SMS permissions.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">8</div><h2>Your choices and controls</h2></div>
+        <p>You are in control at all times:</p>
+        <ul class="dots">
+          <li><strong>Stop or pause</strong> motion cues whenever you like, in the app or from the notification.</li>
+          <li><strong>Turn off “Display over other apps”</strong> for MotionEase in your Android settings. The in-app cues keep working.</li>
+          <li><strong>Turn off notifications</strong> for MotionEase in your phone’s settings.</li>
+          <li><strong>Reset your settings</strong> in the app (Customize, then Reset to defaults), or clear the app’s data in your phone’s settings.</li>
+          <li><strong>Uninstall the app</strong> to remove it and everything it stored.</li>
+        </ul>
+      </section>
 
-      <h2>4. Sharing and third parties</h2>
-      <p>We do not sell, rent, share or transfer any information, because the app does not send any information off your device. MotionEase contains no analytics, crash-reporting or other third-party services that collect data. The open-source software components the app is built with run entirely on your device.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">9</div><h2>Security</h2></div>
+        <p>Because MotionEase works offline and nothing leaves your device, your use of the app is not exposed to the internet. The security of the settings stored on your phone depends on your device and its lock-screen protection.</p>
+      </section>
 
-      <h2>5. Device backups</h2>
-      <p>If you have backup turned on for your phone (for example Google’s Android backup), your MotionEase settings described in section 1 may be included in your own device backup, in the same way as settings from other apps. That backup is run by your device’s platform provider under their terms and your backup settings. We cannot access it.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">10</div><h2>Children</h2></div>
+        <p>MotionEase is not directed at children under 13, and it does not collect personal information from anyone, including children.</p>
+      </section>
 
-      <h2>6. Keeping and deleting data</h2>
-      <p>We hold no data about you, so there is nothing for us to keep or delete. The only data MotionEase stores is your settings, on your own device. To remove them, clear the app’s data in your phone’s settings or uninstall the app.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">11</div><h2>Not a medical device</h2></div>
+        <p>MotionEase is a comfort aid for vehicle passengers. It is not a medical device and does not collect, store or process health data. It should never be used while driving.</p>
+      </section>
 
-      <h2>7. Security</h2>
-      <p>Because MotionEase works offline and nothing leaves your device, your use of the app is not exposed to the internet. The security of the settings stored on your phone depends on your device and its lock-screen protection.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">12</div><h2>Your rights</h2></div>
+        <p>Privacy laws such as the GDPR and the CCPA give people rights over personal data that organisations hold about them, including rights to access, correct and delete it. Since we do not collect or hold any personal data from MotionEase, there is no such data for us to provide, correct or delete. If you have any question about this, contact us using the details below.</p>
+      </section>
 
-      <h2>8. Children</h2>
-      <p>MotionEase is not directed at children under 13, and it does not collect personal information from anyone, including children.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">13</div><h2>Legal basis and data transfers</h2></div>
+        <p>Because we do not collect or otherwise process personal data through MotionEase, we do not rely on consent or any other legal basis for processing it, we do not use it for automated decisions or profiling, and no personal data is transferred to another country.</p>
+      </section>
 
-      <h2>9. Not a medical device</h2>
-      <p>MotionEase is a comfort aid for vehicle passengers. It is not a medical device and does not collect, store or process health data. It should never be used while driving.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">14</div><h2>Changes to this policy</h2></div>
+        <p>If the app changes in a way that affects how information is handled, we will update this policy and change the “Last updated” date at the top before the change takes effect in the app. By continuing to use MotionEase after an update, you accept the updated policy.</p>
+      </section>
 
-      <h2>10. Your rights</h2>
-      <p>Privacy laws such as the GDPR and the CCPA give people rights over personal data that organisations hold about them, including rights to access, correct and delete it. Since we do not collect or hold any personal data from MotionEase, there is no such data for us to provide, correct or delete. If you have any question about this, contact us using the details below.</p>
-
-      <h2>11. Changes to this policy</h2>
-      <p>If the app changes in a way that affects how information is handled, we will update this policy and change the “Last updated” date at the top of this page before the change takes effect in the app.</p>
-
-      <h2>12. Contact</h2>
-      <p>If you have any questions about this Privacy Policy or about MotionEase, contact us at <a href="mailto:support@safelynk.app">support@safelynk.app</a>.</p>
+      <section>
+        <div class="heading"><div class="badge" aria-hidden="true">15</div><h2>Contact</h2></div>
+        <p>If you have any questions about this Privacy Policy or about MotionEase, contact us at the address below.</p>
+        <div class="card rows contact">
+          <div class="row">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="M4 7.5l8 6 8-6"/></svg></div>
+            <div><div class="label">Email</div><div class="value"><a href="mailto:support@safelynk.app">support@safelynk.app</a></div></div>
+          </div>
+          <div class="row">
+            <div class="icon-badge"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.8 3 2.8 15 0 18M12 3c-2.8 3-2.8 15 0 18"/></svg></div>
+            <div><div class="label">This policy online</div><div class="value"><a href="https://khalilsharif.github.io/motionease-privacy/">khalilsharif.github.io/motionease-privacy</a></div></div>
+          </div>
+        </div>
+      </section>
     </main>
 
     <footer>
